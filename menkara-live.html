@@ -145,7 +145,7 @@ body{background:#FCFAF5;color:#0B1B4D;font:500 17px/1.6 'NSans','Hiragino Sans',
 .pp .mo{position:absolute;left:520px;width:500px;height:112px;border-top:5px solid #0B1B4D;display:flex;align-items:center;white-space:nowrap}.pp .mo b{width:130px;font-size:36px;line-height:50px;font-weight:700}.pp .mo i{width:54px;height:54px;border-radius:50%;margin-right:20px}.pp .mo span{font-family:'NPop';font-weight:900;line-height:60px}
 .hint2{font-size:16px;line-height:1.7;text-align:center;margin:10px 0 4px}
 #out .rw{margin-left:calc(50% - min(50vw,280px));width:min(100vw,560px)}#out .rw img.res{border-left:0;border-right:0;border-radius:0;cursor:zoom-in}
-#out .sv{font-size:20px;min-height:62px;margin-top:12px}#out .pg{font-size:18px}
+#out .wt{display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;background:#F4F1EA;color:#6b6675;font-size:18px;margin:0}#out img.res[hidden],#out .sv[hidden]{display:none}#out .sv{font-size:20px;min-height:62px;margin-top:12px}#out .pg{font-size:18px}
 #vw{position:fixed;inset:0;z-index:99;background:#1b1b22;overflow:auto;-webkit-overflow-scrolling:touch}#vw[hidden]{display:none}#vw img{display:block;width:100%;max-width:none;margin:0 auto 96px}#vw.big img{width:200%}
 @media(min-width:700px){#vw img{width:auto;height:100vh}#vw.big img{width:min(1080px,96vw);height:auto}}
 .vb{position:fixed;left:0;right:0;bottom:0;z-index:100;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(27,27,34,.82)}.vb[hidden]{display:none}.vb button{flex:1;min-height:58px;border:0;border-radius:10px;background:#fff;color:#0B1B4D;font:700 19px/1.3 'NSans','Hiragino Sans',sans-serif;cursor:pointer}
@@ -687,7 +687,9 @@ function fruit(r,W){
   const CR=100,C=510,H=1020,OW=['Capricorn','Sagittarius','Scorpio','Libra','Virgo','Leo','Cancer','Gemini','Taurus','Aries','Pisces','Aquarius'];
   const po=(a,d)=>[C+d*Math.cos(a*Math.PI/180),C+d*Math.sin(a*Math.PI/180)];
   const out=OW.map((s,i)=>({p:po(270+i*30,i%2?Math.sqrt(3)*2*CR:4*CR),h:R(s).h,n:!(i%2)}));
-  const inn=[r.sat,r.jup,r.venus,r.moon,r.mercury,r.mars].map((o,i)=>({p:po(270+i*60,2*CR),h:o.h,n:true}));
+  /* 内側の6色は有料の鑑定書だけ。無料版は、結果に関係なく全員「白＋？」。いちばん下は人形の後ろなので白だけ（色のデータはここに渡さない） */
+  const inn=[0,1,2,3,4,5].map(i=>({p:po(270+i*60,2*CR),h:'#FFFFFF',n:true,q:true}));
+  const QP='M-4.6 56C1.6 56 6.2 51.6 6.2 45.8C6.2 40.1 1.6 35.4 -4.6 35.4C-10.5 35.4 -15 40.1 -15 45.8C-15 51.6 -10.5 56 -4.6 56ZM-7 22.6H-2L-1.3 13.9C-0.7 6.2 3.6 3.7 15.5 -3.7C29.8 -12.6 34.9 -20.1 34.9 -31.4C34.9 -46.1 22.9 -56 -0.1 -56C-20.2 -56 -34.2 -47 -34.9 -30.6C-33.2 -27.9 -30.2 -26.4 -26.8 -26.4C-20.8 -26.4 -16.6 -28.2 -12.7 -49.8C-10.2 -50.6 -7.9 -50.8 -5.2 -50.8C8.2 -50.8 15.5 -44.3 15.5 -32.2C15.5 -22.8 13.2 -19.2 4.6 -11.3C-4.6 -2.9 -8.5 1.3 -8.5 8.2C-8.5 12 -7.6 17.8 -7 22.6Z'; /* 明朝体の？（文字の形をそのまま線にしたもの） */
   const all=out.concat(inn,[{p:[C,C],h:r.sun.h,n:true}]),nd=all.filter(o=>o.n).map(o=>o.p),f=v=>v.toFixed(1),seg=[];
   for(let i=0;i<nd.length;i++)for(let j=i+1;j<nd.length;j++)seg.push([nd[i],nd[j]]);
   let df='',b='';
@@ -697,7 +699,7 @@ function fruit(r,W){
       if(Math.hypot(p[0]+t*dx-x,p[1]+t*dy-y)<CR)l+='M'+f(p[0])+' '+f(p[1])+'L'+f(q[0])+' '+f(q[1]);});
     nd.forEach(p=>{const d=Math.hypot(p[0]-x,p[1]-y);if(Math.abs(d-2*CR)<CR)a+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="'+2*CR+'"/>';});
     df+='<clipPath id="c'+i+'"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+(CR-1)+'"/></clipPath>';
-    b+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+(CR-1)+'" fill="'+o.h+'"/><g clip-path="url(#c'+i+')" fill="none" stroke="'+g+'"><g stroke-width="1.3" stroke-opacity=".6">'+a+'</g><path d="'+l+'" stroke-width="2.4"/><circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+(CR-1)+'" stroke-width="5"/></g>';
+    b+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+(CR-1)+'" fill="'+o.h+'"/><g clip-path="url(#c'+i+')" fill="none" stroke="'+g+'"><g stroke-width="1.3" stroke-opacity="'+(o.q?.22:.6)+'">'+a+'</g><path d="'+l+'" stroke-width="2.4"'+(o.q?' stroke-opacity=".22"':'')+'/><circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+(CR-1)+'" stroke-width="5"/></g>'+(o.q&&i!==15?'<path fill="#B98A1F" transform="translate('+f(x)+' '+f(y)+')" d="'+QP+'"/>':'');
   });
   return svgURL('<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+W+'" viewBox="0 0 '+H+' '+H+'"><defs>'+df+'</defs>'+b+'</svg>');
 }
@@ -763,13 +765,24 @@ async function shoot(html){
   const cv=await html2canvas(stage.firstChild,{width:1080,height:stage.firstChild.offsetHeight,scale:1,backgroundColor:'#FFFFFF',logging:false});
   stage.innerHTML=''; return cv.toDataURL('image/png');
 }
+/* 待ち時間を短くするしくみ：①生年月日を選んだ時点で、裏で先に計算とフォントの準備 ②1枚目ができたらすぐ表示して、残りはあとから */
+let FT=null,RUN=0,Q=Promise.resolve(),wt=0;
+const PRE={},warmFonts=()=>FT||(FT=(async()=>{await Promise.all(['700 40px NSerif','500 40px NSans','700 40px NSans','300 40px NJost','400 40px NAnton','900 40px NBlkS','900 40px NBlkG','600 40px NHand','400 40px NArch','900 40px NPop'].map(f=>document.fonts.load(f,'あA井削嘘札青')));await document.fonts.ready;})());
+const total=(y,m,d,P)=>{const u=API+'?y='+y+'&m='+m+'&d='+d+'&p='+['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn'].map(k=>P[k]).join(',');
+  if(!PRE[u]){PRE[u]=fetch(u).then(x=>x.json()).then(j=>{if(!R(j.tot))throw 0;return j;});PRE[u].catch(()=>{delete PRE[u];});}
+  return PRE[u];};
+const birth=()=>{const y=+$('y').value,m=+$('m').value,d=+$('d').value,tv=$('th').value,h=tv?+tv:12,mi=tv?+$('tm').value||0:0;
+  return y&&m&&d&&new Date(y,m-1,d).getMonth()===m-1&&h<24&&mi<60?[y,m,d,planets(y,m,d,h,mi)]:null;};
+['y','m','d','th','tm'].forEach(k=>['change','input'].forEach(v=>$(k).addEventListener(v,()=>{clearTimeout(wt);wt=setTimeout(()=>{try{const b=birth();if(b){total(...b).catch(()=>{});warmFonts();}}catch(e){}},400);})));
+const shot=h=>Q=Q.catch(()=>{}).then(()=>shoot(h)); /* 画像づくりは1枚ずつ順番に */
+const rest=()=>new Promise(ok=>setTimeout(ok,80)); /* 画面を描く時間をあける */
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
   const y=+$('y').value,m=+$('m').value,d=+$('d').value,err=$('err');
   if(!y||!m||!d){err.textContent='生年月日を選んでね';return;}
   const dt=new Date(y,m-1,d); if(dt.getMonth()!==m-1){err.textContent='その日付はないみたい。もう一度選んでね';return;}
   if((!$('th').value&&$('tm').value)||+$('th').value>23||+$('tm').value>59){err.textContent='時間は0〜23時、0〜59分で入れてね';return;}
-  err.textContent='';
+  err.textContent=''; const run=++RUN;
   let h=12,mi=0; const tv=$('th').value; if(tv){h=+tv;mi=+$('tm').value||0;}
   const out=$('out'); out.style.display='block'; out.innerHTML='<p class="busy">あなたのメンカラを診断中…</p>';
   let note='';
@@ -777,13 +790,12 @@ $('f').addEventListener('submit',async e=>{
   if(!tv&&planets(y,m,d,0,0).Moon!==planets(y,m,d,23,59).Moon) note='生まれた日の途中で、月の色が変わる日です。「'+w('すがおの私')+'」は生まれた時間で変わるので、わかる人は時間も入れてみてね（今は12時で計算しています）。';
   try{
     const P=planets(y,m,d,h,mi);
-    const res=await fetch(API+'?y='+y+'&m='+m+'&d='+d+'&p='+['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn'].map(k=>P[k]).join(','));
-    const j=await res.json(); if(!R(j.tot)) throw 0;
+    const j=await total(y,m,d,P).catch(()=>total(y,m,d,P));
     const r={sun:R(P.Sun),moon:R(P.Moon),venus:R(P.Venus),sat:R(P.Saturn),jup:R(P.Jupiter),mars:R(P.Mars),mercury:R(P.Mercury),tot:R(j.tot)};
     if(Object.values(r).some(x=>!x)) throw 0; // 天体データが欠けたら推測せず止める
-    await Promise.all(['700 40px NSerif','500 40px NSans','700 40px NSans','300 40px NJost','400 40px NAnton','900 40px NBlkS','900 40px NBlkG','600 40px NHand','400 40px NArch','900 40px NPop'].map(f=>document.fonts.load(f,'あA井削嘘札青')));await document.fonts.ready;
-    r.img=await edge(pic(r.sun.s)); const ps=[]; for(const c of [COVER,card2,card3,card4]) ps.push(await shoot(c(r)));
-    const im=(i,n)=>'<p class="pg">'+(i+1)+' / 4　'+n+'</p><div class="rw"><img class="res" alt="'+n+'" src="'+ps[i]+'"></div><button class="go sv" type="button">↓ この画像を保存する</button>';
+    await warmFonts();
+    r.img=await edge(pic(r.sun.s)); const ps=[await shot(COVER(r))]; if(run!==RUN) return;
+    const im=(i,n)=>'<p class="pg">'+(i+1)+' / 4　'+n+'</p><div class="rw">'+(i?'<p class="wt">つくっています…</p>':'')+'<img class="res" alt="'+n+'"'+(i?' hidden':' src="'+ps[0]+'"')+'></div><button class="go sv" type="button"'+(i?' hidden':'')+'>↓ この画像を保存する</button>';
     out.innerHTML=im(0,'あなたは何キャラ？')+
       '<p class="save">画像をタップすると、画面いっぱいに大きく見られるよ</p>'+
       '<button class="go share" type="button" id="share" hidden>♥ この結果をシェアする</button><div style="height:30px"></div>'+
@@ -798,10 +810,10 @@ $('f').addEventListener('submit',async e=>{
       if(navigator.canShare&&navigator.canShare(d)){sd=d;$('share').hidden=false;}
     }catch(e){}};
     $('share').addEventListener('click',()=>{if(sd)navigator.share(sd).catch(()=>{});});
-    await ready(ps[0]);
+    ready(ps[0]);
     /* 保存・拡大 */
     const inLine=/\bLine\//i.test(navigator.userAgent),ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    const fs=await Promise.all(ps.map(async(u,i)=>{try{return new File([await (await fetch(u)).blob()],'menkara-'+(i+1)+'.png',{type:'image/png'});}catch(e){return null;}}));
+    const fs=[],toFile=async i=>{try{fs[i]=new File([await (await fetch(ps[i])).blob()],'menkara-'+(i+1)+'.png',{type:'image/png'});}catch(e){fs[i]=null;}}; toFile(0);
     const vw=$('vw'),vb=$('vb');
     const view=(i,msg)=>{$('vi').src=ps[i];$('vi').alt=$('out').querySelectorAll('img.res')[i].alt;$('vn').hidden=!msg;$('vn').textContent=msg||'';vw.classList.remove('big');$('vz').textContent='もっと大きく';vw.hidden=vb.hidden=false;vw.scrollTo(0,0);document.documentElement.style.overflow='hidden';};
     $('vc').onclick=()=>{vw.hidden=vb.hidden=true;document.documentElement.style.overflow='';};
@@ -815,9 +827,16 @@ $('f').addEventListener('submit',async e=>{
       const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
       x.textContent='✓ 保存しました';setTimeout(()=>{x.textContent='↓ この画像を保存する';},3000);
     }));
-    $('again').addEventListener('click',()=>{out.style.display='none';out.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});});
+    $('again').addEventListener('click',()=>{RUN++;out.style.display='none';out.innerHTML='';window.scrollTo({top:0,behavior:'smooth'});});
     out.scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(x){out.innerHTML='<p class="err">うまく鑑定できませんでした。通信状況を確認して、もう一度ためしてね</p>';}
+    /* 2〜4枚目：できた順に差しかえる */
+    const ims=out.querySelectorAll('img.res'),svs=out.querySelectorAll('.sv');
+    for(const [i,c] of [[1,card2],[2,card3],[3,card4]]){
+      await rest(); if(run!==RUN) return; const wb=ims[i].previousElementSibling;
+      try{ps[i]=await shot(c(r));}catch(x){if(wb)wb.textContent='この画像だけ、うまく作れませんでした。もう一度ためしてね';continue;}
+      if(run!==RUN) return; ims[i].src=ps[i]; ims[i].hidden=false; if(wb)wb.remove(); svs[i].hidden=false; toFile(i);
+    }
+  }catch(x){if(run!==RUN) return; out.innerHTML='<p class="err">うまく鑑定できませんでした。通信状況を確認して、もう一度ためしてね</p>';}
 });
 }
 </script>
