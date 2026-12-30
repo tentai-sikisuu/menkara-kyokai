@@ -142,6 +142,10 @@ body{background:#FCFAF5;color:#0B1B4D;font:500 17px/1.6 'NSans','Hiragino Sans',
 .mg .bt{position:absolute;left:0;top:1452px;width:1080px;height:468px}
 .mg .bt p{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}.mg .bt .m1{top:34px;font-size:42px;line-height:62px;letter-spacing:.06em}.mg .bt .m2{top:98px;font-size:74px;line-height:104px;font-weight:700;letter-spacing:.04em}.mg .bt .m3{top:234px;font-size:40px;line-height:58px;font-weight:700;letter-spacing:.06em}
 .mg .bt .m4{left:130px;top:308px;width:820px;height:112px;line-height:106px;background:#0B1B4D;color:#fff;font-size:50px;font-weight:700;letter-spacing:.1em}
+.pa.fl .tt1{top:204px}.pa.fl .mm{top:402px}.pa.fl .en{top:470px;transform:scale(.855);transform-origin:50% 0}
+.pa.fl .cf{top:800px;line-height:96px}.pa.fl .cl2{top:884px;height:160px;line-height:160px;left:40px;width:1000px;gap:20px}
+.mg.p2m .cn{left:462px;width:586px;top:322px;height:276px}.mg.p2m .cn .x{font-weight:700;font-size:48px;line-height:62px;letter-spacing:.02em}.mg.p2m .cn .y{line-height:90px;letter-spacing:0}
+.pa.fl .hw.wb{color:#fff;-webkit-text-stroke:0 #fff;text-shadow:8.0px 0.0px 3px #fff,7.4px 3.1px 3px #fff,5.7px 5.7px 3px #fff,3.1px 7.4px 3px #fff,0.0px 8.0px 3px #fff,-3.1px 7.4px 3px #fff,-5.7px 5.7px 3px #fff,-7.4px 3.1px 3px #fff,-8.0px 0.0px 3px #fff,-7.4px -3.1px 3px #fff,-5.7px -5.7px 3px #fff,-3.1px -7.4px 3px #fff,-0.0px -8.0px 3px #fff,3.1px -7.4px 3px #fff,5.7px -5.7px 3px #fff,7.4px -3.1px 3px #fff,4.0px 0.0px 3px #fff,3.7px 1.5px 3px #fff,2.8px 2.8px 3px #fff,1.5px 3.7px 3px #fff,0.0px 4.0px 3px #fff,-1.5px 3.7px 3px #fff,-2.8px 2.8px 3px #fff,-3.7px 1.5px 3px #fff,-4.0px 0.0px 3px #fff,-3.7px -1.5px 3px #fff,-2.8px -2.8px 3px #fff,-1.5px -3.7px 3px #fff,-0.0px -4.0px 3px #fff,1.5px -3.7px 3px #fff,2.8px -2.8px 3px #fff,3.7px -1.5px 3px #fff}
 </style></head><body>
 <div class="wrap">
 <header class="tp"><p class="a">天体色数<sup>®</sup> メンカラ診断</p><p class="b">占星術 × 数秘 × 色彩心理</p></header>
@@ -634,7 +638,7 @@ const mflower=(r,h)=>FLOWER[r.sun.s]?'<img src="'+FLOWER[r.sun.s]+'" style="posi
 function card2(r){
   const s=r.sun,c=s.h,e=EN[s.s],cm=w(CMD[s.s]).split('|'),q='<p>',mis=esc(w(MISSION[r.tot.s]))+'こと。';
   return '<div class="card nc mg p2m">'+mtop(r,'On Stage',w('ステージの私'))+chara(r,255,312,290,1.35)+
-  '<div class="cn"><p class="an" style="color:'+(DEEP[s.s]||c)+';font-size:'+Math.min(118,Math.floor(500/mw(e,'400 100px NAnton')))+'px">'+e+'</p><p class="x">'+esc(TOTCATCH[r.tot.s])+'</p><p class="y" style="font-size:'+fit(SUNCATCH[s.s],520,60)+'px">'+esc(SUNCATCH[s.s])+'</p></div>'+
+  '<div class="cn"><p class="an" style="color:'+(DEEP[s.s]||c)+';font-size:'+Math.min(98,Math.floor(470/mw(e,'400 100px NAnton')))+'px">'+e+'</p><p class="x">'+esc(TOTCATCH[r.tot.s])+'</p><p class="y" style="font-size:'+fit(SUNCATCH[s.s],560,74)+'px">'+esc(SUNCATCH[s.s])+'</p></div>'+
   '<div class="ld0"><p>肩書きは、あくまでスペック。</p><p class="m">人は、あなたのカラーエネルギーを浴びに来る。</p><p>あなたが推される本当の理由、解禁。</p></div>'+
   '<div class="bx" style="top:822px;height:996px"><div>'+mh(r,'Mission','あなたのしめい')+'<p class="ld" style="white-space:nowrap;font-size:'+fit(MISSION[r.tot.s]+'こと。',915,50)+'px">'+mis+'</p>'+q+esc(w(TOT2[r.tot.s]))+'</p></div>'+
   '<div>'+mh(r,'Charm','推したくなる理由')+q+esc(w(OSHI[s.s][r.tot.s]))+'</p></div>'+
@@ -709,10 +713,10 @@ function cardA(r){
   '<i class="hb"></i><div class="hh"><p class="a">'+brand+' メンカラ診断</p><p class="b">占星術 × 数秘 × 色彩心理</p></div>'+
   '<p class="tt1">あなたは何キャラ?</p>'+at(swash(c,520),470,392,520,46)+'<p class="mm">メンバーカラー</p>'+
   '<div class="en" style="color:'+deep(s)+'"><p style="font-size:'+fs+'px;transform:scaleY('+sy.toFixed(3)+')">'+e+'</p></div>'+
-  '<p class="cf">'+esc(f)+'</p><p class="cl2" style="font-size:'+lf+'px"><i></i><span>'+esc(l)+'</span><i></i></p>'+
+  '<p class="cf" style="font-size:'+(FLOWER[s.s]?fit(f,900,76):56)+'px">'+esc(f)+'</p><p class="cl2" style="font-size:'+(FLOWER[s.s]?fit(l,940,132):lf)+'px">'+(ems(l)*fit(l,940,132)<760?'<i></i>':'')+'<span>'+esc(l)+'</span>'+(ems(l)*fit(l,940,132)<760?'<i></i>':'')+'</p>'+
   chara(r,540,1056,376,1.5)+'<div class="oa"><p>オーラ：</p><b style="background:'+t.h+'"></b><span style="color:'+ink(t.h)+(t.c.length>6?';font-size:33px':'')+'">'+t.c+'</span></div>'+
   '<div class="tp2"><b style="background:'+c+'"></b><span style="color:'+ink(c)+'">ひそかな本音</span></div>'+
-  '<p class="hw" style="font-size:'+(FLOWER[s.s]?fit(longest(d),700,64):fit(longest(d),850,60))+'px">'+(FLOWER[s.s]?d.map((x,i)=>'<span style="margin-left:'+i*14+'px">'+esc(x)+'</span>').join(''):d.map(esc).join('<br>'))+'</p>'+(FLOWER[s.s]?at(S(470,40,'<path d="M6 34C120 14 300 8 462 7C330 14 190 24 96 33" fill="none" stroke="'+NV+'" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'),440,1808,470,40):'')+
+  (FLOWER[s.s]?'<p class="hw wb" style="font-size:'+(FLOWER[s.s]?fit(longest(d),700,64):fit(longest(d),850,60))+'px">'+(FLOWER[s.s]?d.map((x,i)=>'<span style="margin-left:'+i*14+'px">'+esc(x)+'</span>').join(''):d.map(esc).join('<br>'))+'</p>':'')+'<p class="hw" style="font-size:'+(FLOWER[s.s]?fit(longest(d),700,64):fit(longest(d),850,60))+'px">'+(FLOWER[s.s]?d.map((x,i)=>'<span style="margin-left:'+i*14+'px">'+esc(x)+'</span>').join(''):d.map(esc).join('<br>'))+'</p>'+(FLOWER[s.s]?at(S(470,40,'<path d="M6 34C120 14 300 8 462 7C330 14 190 24 96 33" fill="none" stroke="'+NV+'" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'),440,1808,470,40):'')+
   '<div class="ft"><span>#メンカラ診断</span><i></i></div>'+(MYQR?'<img class="qa" src="'+MYQR+'">':'')+'</div>';
 }
 /* --- LIVE：ライブポスター風 --- */
